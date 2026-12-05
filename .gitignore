@@ -1,2 +1,7 @@
 *.exe
 sensors_data.txt
+build_log.txt
+compile_error.txt
+compiler_stderr.txt
+compiler_stdout.txt
+test.cpp
