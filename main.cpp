@@ -285,9 +285,30 @@ void displayAll(const SensorService& service) {
         displaySensor(s);
 }
 
-int main() {
+void printSensorsJson(const vector<Sensor>& sensors) {
+    cout << "{\"ok\":true,\"sensors\":[";
+
+    for (size_t i = 0; i < sensors.size(); i++) {
+        const auto& s = sensors[i];
+
+        if (i > 0) cout << ",";
+
+        cout << "{\"id\":" << s.id
+             << ",\"name\":\"" << s.name
+             << "\",\"reading\":" << s.readingValue
+             << ",\"status\":\"" << s.status
+             << "\"}";
+    }
+
+    cout << "]}" << endl;
+}
+int main(int argc, char* argv[]) {
     SensorRepository repository;
     SensorService service(repository);
+if (argc > 1 && string(argv[1]) == "view") {
+    printSensorsJson(service.getAllSensors());
+    return 0;
+}
 
     while (true) {
         cout << "\n====================================\n";

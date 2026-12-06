@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sensor Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        h1 { color: #17365d; text-align: center; }
+        .menu {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        button {
+            background: #17365d;
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        input {
+            padding: 11px;
+            margin: 6px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+        }
+        #result {
+            background: #f1f5f9;
+            padding: 15px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Sensor & Device Management System</h1>
+
+    <h3>Add Sensor</h3>
+    <input id="addId" type="number" placeholder="Sensor ID">
+    <input id="addName" placeholder="Sensor Name">
+    <input id="addReading" type="number" step="any" placeholder="Reading">
+    <button onclick="addSensor()">Add Sensor</button>
+
+    <h3>Search / Update / Delete</h3>
+    <input id="sensorId" type="number" placeholder="Sensor ID">
+    <input id="updateName" placeholder="New Sensor Name">
+    <input id="updateReading" type="number" step="any" placeholder="New Reading">
+
+    <div class="menu">
+        <button onclick="viewSensors()">View All</button>
+        <button onclick="searchSensor()">Search</button>
+        <button onclick="updateSensor()">Update</button>
+        <button onclick="deleteSensor()">Delete</button>
+    </div>
+
+    <div id="result">Welcome! Select an operation.</div>
+</div>
+
+<script>
+async function request(url, data = {}) {
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    document.getElementById("result").textContent = result.message;
+}
+
+function addSensor() {
+    request("/add", {
+        id: document.getElementById("addId").value,
+        name: document.getElementById("addName").value,
+        reading: document.getElementById("addReading").value
+    });
+}
+
+function viewSensors() { request("/view"); }
+
+function searchSensor() {
+    request("/search", {
+        id: document.getElementById("sensorId").value
+    });
+}
+
+function updateSensor() {
+    request("/update", {
+        id: document.getElementById("sensorId").value,
+        name: document.getElementById("updateName").value,
+        reading: document.getElementById("updateReading").value
+    });
+}
+
+function deleteSensor() {
+    request("/delete", {
+        id: document.getElementById("sensorId").value
+    });
+}
+</script>
+</body>
+</html>
